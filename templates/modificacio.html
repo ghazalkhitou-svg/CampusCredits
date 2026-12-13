@@ -5,7 +5,12 @@
 {% block content %}
     <h2>Modificar activitat</h2>
     {% if error %}
-    <p class="error">{{ error }}</p>
+    <div class="modal">
+        <div class="modal-contingut">
+            <p class="error">{{ error }}</p>
+            <button type="button" onclick="this.closest('.modal').style.display='none'">Tancar</button>
+        </div>
+    </div>
     {% endif %}
     <form method="post" action="{{ url_for('modificar_activitat', id_activitat=activitat['id']) }}">
         <p>

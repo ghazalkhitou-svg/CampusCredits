@@ -32,7 +32,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.13: Crear `templates/base.html` i `static/style.css` amb el layout comú, el fons i les taules. (RNF: RNF-05, RNF-06 | dependència: 1.12)
 
-- [ ] Tasca 1.14: Aplicar colors per estat, botons Modificar i Eliminar i missatges d'error en vermell com a finestra emergent. (RNF: RNF-01, RNF-02, RNF-03 | dependència: 1.13)
+- [x] Tasca 1.14: Aplicar colors per estat, botons Modificar i Eliminar i missatges d'error en vermell com a finestra emergent. (RNF: RNF-01, RNF-02, RNF-03 | dependència: 1.13)
 
 \## Increment 2:
 

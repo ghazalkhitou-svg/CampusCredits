@@ -22,10 +22,10 @@
                 <td>{{ activitat['categoria'] }}</td>
                 <td>{{ activitat['data_mostrar'] }}</td>
                 <td>{{ activitat['credits'] }}</td>
-                <td>{{ activitat['estat'] }}</td>
-                <td>
-                    <a href="{{ url_for('modificar_activitat', id_activitat=activitat['id']) }}">Modificar</a>
-                    <a href="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">Eliminar</a>
+                <td><span class="estat estat-{{ activitat['estat'] }}">{{ activitat['estat'] }}</span></td>
+                <td class="accions">
+                    <a class="boto" href="{{ url_for('modificar_activitat', id_activitat=activitat['id']) }}">Modificar</a>
+                    <a class="boto" href="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">Eliminar</a>
                 </td>
             </tr>
             {% endfor %}
