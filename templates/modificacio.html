@@ -8,7 +8,7 @@
     <div class="modal">
         <div class="modal-contingut">
             <p class="error">{{ error }}</p>
-            <button type="button" onclick="this.closest('.modal').style.display='none'">Tancar</button>
+            <button type="button" class="boto" onclick="this.closest('.modal').style.display='none'">Tancar</button>
         </div>
     </div>
     {% endif %}
@@ -36,6 +36,6 @@
                 <option value="pendent"{% if activitat['estat'] == 'pendent' %} selected{% endif %}>pendent</option>
             </select>
         </p>
-        <button type="submit">Desar</button>
+        <button type="submit" class="boto">Desar</button>
     </form>
 {% endblock %}
