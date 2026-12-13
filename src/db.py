@@ -1,6 +1,7 @@
 """Accés a la base de dades SQLite de CampusCredits."""
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,8 +30,37 @@ def obtenir_connexio(ruta_bd=None):
 
 def inicialitzar_bd(ruta_bd=None):
     """Crea la base de dades i la taula d'activitats si no existeixen."""
-    with obtenir_connexio(ruta_bd) as connexio:
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
         connexio.execute(ESQUEMA_ACTIVITATS)
+        connexio.commit()
+
+
+def obtenir_activitat(id_activitat, ruta_bd=None):
+    """Retorna l'activitat amb l'id indicat o None si no existeix."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        return connexio.execute(
+            "SELECT id, nom, categoria, data, credits, estat "
+            "FROM activitats WHERE id = ?",
+            (id_activitat,),
+        ).fetchone()
+
+
+def actualitzar_activitat(
+    id_activitat, nom, categoria, data, credits, estat, ruta_bd=None
+):
+    """Actualitza una activitat sense modificar-ne l'id.
+
+    Retorna True si s'ha actualitzat alguna fila i False si l'id no existeix.
+    """
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        cursor = connexio.execute(
+            "UPDATE activitats "
+            "SET nom = ?, categoria = ?, data = ?, credits = ?, estat = ? "
+            "WHERE id = ?",
+            (nom, categoria, data, credits, estat, id_activitat),
+        )
+        connexio.commit()
+        return cursor.rowcount > 0
 
 
 if __name__ == "__main__":
