@@ -27,9 +27,7 @@
                 <td>{{ activitat['estat'] }}</td>
                 <td>
                     <a href="{{ url_for('modificar_activitat', id_activitat=activitat['id']) }}">Modificar</a>
-                    <form method="post" action="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">
-                        <button type="submit">Eliminar</button>
-                    </form>
+                    <a href="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">Eliminar</a>
                 </td>
             </tr>
             {% endfor %}

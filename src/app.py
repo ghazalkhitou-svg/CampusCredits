@@ -35,14 +35,23 @@ def crear_app(ruta_bd=None):
         ]
         return render_template("activitats.html", activitats=activitats)
 
-    @app.route("/activitat/<int:id_activitat>/eliminar", methods=["POST"])
+    @app.route("/activitat/<int:id_activitat>/eliminar", methods=["GET", "POST"])
     def eliminar_activitat(id_activitat):
-        """Elimina una activitat existent i torna a la llista."""
+        """Demana confirmació i, si es confirma, elimina l'activitat."""
         ruta_bd_actual = app.config["RUTA_BD"]
-        if db.obtenir_activitat(id_activitat, ruta_bd_actual) is None:
+        activitat = db.obtenir_activitat(id_activitat, ruta_bd_actual)
+        if activitat is None:
             abort(404)
-        db.eliminar_activitat(id_activitat, ruta_bd_actual)
-        return redirect(url_for("inici"))
+
+        if request.method == "POST":
+            db.eliminar_activitat(id_activitat, ruta_bd_actual)
+            return redirect(url_for("inici"))
+
+        return render_template(
+            "confirmar_eliminacio.html",
+            activitat=activitat,
+            data_mostrar=data_a_mostrar(activitat["data"]),
+        )
 
     @app.route("/activitat/<int:id_activitat>/modificar", methods=["GET", "POST"])
     def modificar_activitat(id_activitat):
