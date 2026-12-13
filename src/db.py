@@ -45,6 +45,28 @@ def obtenir_activitat(id_activitat, ruta_bd=None):
         ).fetchone()
 
 
+def obtenir_activitats(ruta_bd=None):
+    """Retorna totes les activitats ordenades per id."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        return connexio.execute(
+            "SELECT id, nom, categoria, data, credits, estat "
+            "FROM activitats ORDER BY id"
+        ).fetchall()
+
+
+def eliminar_activitat(id_activitat, ruta_bd=None):
+    """Elimina l'activitat amb l'id indicat.
+
+    Retorna True si s'ha eliminat alguna fila i False si l'id no existeix.
+    """
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        cursor = connexio.execute(
+            "DELETE FROM activitats WHERE id = ?", (id_activitat,)
+        )
+        connexio.commit()
+        return cursor.rowcount > 0
+
+
 def actualitzar_activitat(
     id_activitat, nom, categoria, data, credits, estat, ruta_bd=None
 ):
