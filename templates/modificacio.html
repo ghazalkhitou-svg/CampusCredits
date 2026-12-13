@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="ca">
-<head>
-    <meta charset="utf-8">
-    <title>Modificar activitat</title>
-</head>
-<body>
-    <h1>Modificar activitat</h1>
+{% extends "base.html" %}
+
+{% block title %}Modificar activitat{% endblock %}
+
+{% block content %}
+    <h2>Modificar activitat</h2>
     {% if error %}
     <p class="error">{{ error }}</p>
     {% endif %}
@@ -35,5 +33,4 @@
         </p>
         <button type="submit">Desar</button>
     </form>
-</body>
-</html>
+{% endblock %}
