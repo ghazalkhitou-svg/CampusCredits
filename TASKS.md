@@ -20,7 +20,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.7: Implementar la validació de crèdits no positius (zero i negatius) en modificar. (RF: RF-06 | GS: GS-03, GS-04 | dependència: 1.6)
 
-- [ ] Tasca 1.8: Afegir a `test/test_modificacions.py` els tests dels escenaris GS-03 i GS-04. (RF: RF-06 | GS: GS-03, GS-04 | dependència: 1.7)
+- [x] Tasca 1.8: Afegir a `test/test_modificacions.py` els tests dels escenaris GS-03 i GS-04. (RF: RF-06 | GS: GS-03, GS-04 | dependència: 1.7)
 
 - [ ] Tasca 1.9: Implementar a `src/db.py` l'eliminació d'una activitat i la pantalla que la dispara. (RF: RF-09, RF-11 | GS: GS-06 | dependència: 1.8)
 

@@ -115,3 +115,35 @@ def test_gs05_canvi_estat_reconeixement(tmp_path):
     assert activitat["categoria"] == "Idiomes"
     assert activitat["data"] == "2027-01-10"
     assert activitat["credits"] == 4
+
+
+def test_gs03_modificacio_credits_zero(tmp_path):
+    """GS-03: si els crèdits són 0 no es desa i es mostra el missatge d'error."""
+    client, ruta_bd = _crear_client_amb_activitats(tmp_path, ACTIVITATS_GS01)
+
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    dades = _dades_formulari(activitat)
+    dades["credits"] = "0"
+    resposta = client.post("/activitat/1/modificar", data=dades)
+
+    html = resposta.get_data(as_text=True)
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    assert resposta.status_code == 200
+    assert "Els crèdits han de ser positius" in html
+    assert activitat["credits"] == 3
+
+
+def test_gs04_modificacio_credits_negatius(tmp_path):
+    """GS-04: si els crèdits són negatius no es desa i es mostra el missatge."""
+    client, ruta_bd = _crear_client_amb_activitats(tmp_path, ACTIVITATS_GS01)
+
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    dades = _dades_formulari(activitat)
+    dades["credits"] = "-2"
+    resposta = client.post("/activitat/1/modificar", data=dades)
+
+    html = resposta.get_data(as_text=True)
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    assert resposta.status_code == 200
+    assert "Els crèdits han de ser positius" in html
+    assert activitat["credits"] == 3
