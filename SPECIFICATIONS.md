@@ -56,9 +56,10 @@ classDiagram
 - RNF-01: El sistema CampusCredits ha de mostrar els estats "reconegut" en blau i "pendent" en taronja.
 - RNF-02: El sistema CampusCredits ha de mostrar botons amb el text "Modificar" i "Eliminar" en blanc amb fons blau a la part dreta de cada activitat.
 - RNF-03: El sistema CampusCredits ha de mostrar els missatges d'error amb el text en vermell, com a finestra emergent.
-- RNF-04: El sistema CampusCredits ha de funcionar sense connexió a internet ni dependre d'API externes.
-- RNF-05: El sistema CampusCredits ha de posar el fons de color blau molt clar.
-- RNF-06: El sistema CampusCredits ha de posar ha de posar les taules sense línies verticals, els seus títols en negreta.
+- RNF-04: El sistema CampusCredits ha de mostrar els missatges de confirmació amb el text en verd de manera discreta a sota del botó i sense finestres emergents ni rediriments.
+- RNF-05: El sistema CampusCredits ha de funcionar sense connexió a internet ni dependre d'API externes.
+- RNF-06: El sistema CampusCredits ha de posar el fons de color blau molt clar.
+- RNF-07: El sistema CampusCredits ha de posar ha de posar les taules sense línies verticals, els seus títols en negreta.
 
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 
