@@ -47,7 +47,7 @@ classDiagram
 - RF-04: Quan l'estudiant demana modificar una activitat, el sistema CampusCredits ha de mostrar un nou formulari amb els camps de nom, categoria, data, crèdits i estat, omplerts per defecte amb els valors antics.
 - RF-05: Si algun dels camps modificats és buit, el sistema CampusCredits no ha de desar els canvis i ha de mostrar el missatge d'error "Cap camp pot estar buit".
 - RF-06: Si el nou valor dels crèdits és negatiu o zero, el sistema CampusCredits no ha de desar els canvis i ha de mostrar el missatge d'error "Els crèdits han de ser positius".
-- RF-07: Quan es modifica una activitat, el sistema CampusCredits no ha de modicar el seu id.
+- RF-07: Quan es modifica una activitat, el sistema CampusCredits no ha de modificar el seu id.
 - RF-08: Quan l'estudiant modifica l'activitat amb camps vàlids, el sistema CampusCredits ha de guardar els canvis a la base de dades.
 - RF-09: El sistema CampusCredits ha de proveir a l'estudiant la capacitat d'eliminar una activitat existent.
 - RF-10: Abans d'eliminar una activitat, el sistema CampusCredits ha de demanar una confirmació a l'estudiant.
@@ -72,7 +72,7 @@ Atès que la base de dades SQLite conté les següents activitats:
   | 4  | Torneig de bàsquet UAB      | Esport      | 20/03/2027 | 1       | pendent   |
   | 5  | Jornada de ciberseguretat   | Formació    | 05/05/2027 | 2       | reconegut |
 
-  quan l'estudiant demana modificar l'activitat amb id 1 i canvia els crèdits a 4, aleshores l'activitat passa a ser de 4 crèdits i la resta de camps no canvien.
+  quan l'estudiant demana modificar l'activitat amb id 1, aleshores el formulari mostra els valors actuals de l'activitat (nom "Taller de programació", categoria "Formació", data "01/10/2026", crèdits 3 i estat "reconegut"), i quan canvia els crèdits a 4, aleshores l'activitat passa a ser de 4 crèdits i la resta de camps no canvien.
 
 - GS-02: Modificació d'una activitat amb algun camp buit.
   Atès que la base de dades SQLite conté les següents activitats:
