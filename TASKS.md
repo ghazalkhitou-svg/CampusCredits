@@ -12,7 +12,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.3: Implementar la pantalla de modificació, que mostra el formulari omplert amb les dades actuals i desa els canvis vàlids sense modificar l'id. (RF: RF-03, RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.2)
 
-- [ ] Tasca 1.4: Crear a `test/test_modificacions.py` els tests dels escenaris GS-01 i GS-05. (RF: RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.3)
+- [x] Tasca 1.4: Crear a `test/test_modificacions.py` els tests dels escenaris GS-01 i GS-05. (RF: RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.3)
 
 - [ ] Tasca 1.5: Implementar la validació de camps buits en modificar. (RF: RF-05 | GS: GS-02 | dependència: 1.4)
 
