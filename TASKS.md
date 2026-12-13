@@ -6,7 +6,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 ### Tasques d'Execució (en ordre de dependències)
 
-- [ ] Tasca 1.1: Crear la base de dades SQLite buida amb la taula d'activitats. (RF: RF-01, RF-02 | dependència: cap)
+- [x] Tasca 1.1: Crear la base de dades SQLite buida amb la taula d'activitats. (RF: RF-01, RF-02 | dependència: cap)
 
 - [ ] Tasca 1.2: Implementar a `src/db.py` les funcions per obtenir una activitat per id i per actualitzar-la. (RF: RF-03, RF-07, RF-08 | dependència: 1.1)
 
