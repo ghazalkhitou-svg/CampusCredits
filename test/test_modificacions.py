@@ -78,6 +78,26 @@ def test_gs01_modificacio_correcta(tmp_path):
     assert activitat["estat"] == "reconegut"
 
 
+def test_gs02_modificacio_camp_buit(tmp_path):
+    """GS-02: si un camp és buit no es desa i es mostra el missatge d'error."""
+    client, ruta_bd = _crear_client_amb_activitats(tmp_path, ACTIVITATS_GS01)
+
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    dades = _dades_formulari(activitat)
+    dades["nom"] = ""
+    resposta = client.post("/activitat/1/modificar", data=dades)
+
+    html = resposta.get_data(as_text=True)
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    assert resposta.status_code == 200
+    assert "Cap camp pot estar buit" in html
+    assert activitat["nom"] == "Taller de programació"
+    assert activitat["categoria"] == "Formació"
+    assert activitat["data"] == "2026-10-01"
+    assert activitat["credits"] == 3
+    assert activitat["estat"] == "reconegut"
+
+
 def test_gs05_canvi_estat_reconeixement(tmp_path):
     """GS-05: canviar l'estat d'una activitat a reconegut es desa."""
     client, ruta_bd = _crear_client_amb_activitats(tmp_path, ACTIVITATS_GS05)
