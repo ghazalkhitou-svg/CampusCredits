@@ -50,3 +50,25 @@ def test_gs06_eliminacio_activitat(tmp_path):
         assert activitat["data"] == original[3]
         assert activitat["credits"] == original[4]
         assert activitat["estat"] == original[5]
+
+
+def test_gs07_cancelacio_eliminacio(tmp_path):
+    """GS-07: si es cancel·la la confirmació, l'activitat no s'esborra."""
+    client, ruta_bd = _crear_client_amb_activitats(tmp_path, ACTIVITATS_GS06)
+
+    resposta = client.get("/activitat/1/eliminar")
+    html = resposta.get_data(as_text=True)
+    assert resposta.status_code == 200
+    assert "Taller de programació" in html
+    assert "Cancel·lar" in html
+
+    client.get("/")
+
+    activitat = db.obtenir_activitat(1, ruta_bd)
+    assert activitat is not None
+    assert activitat["nom"] == "Taller de programació"
+    assert activitat["categoria"] == "Formació"
+    assert activitat["data"] == "2026-10-01"
+    assert activitat["credits"] == 3
+    assert activitat["estat"] == "reconegut"
+    assert len(db.obtenir_activitats(ruta_bd)) == 5

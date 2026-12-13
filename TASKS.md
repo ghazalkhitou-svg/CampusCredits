@@ -28,7 +28,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.11: Afegir la confirmació abans d'eliminar. (RF: RF-10 | GS: GS-07 | dependència: 1.10)
 
-- [ ] Tasca 1.12: Afegir a `test/test_eliminacio.py` el test de l'escenari GS-07. (RF: RF-10 | GS: GS-07 | dependència: 1.11)
+- [x] Tasca 1.12: Afegir a `test/test_eliminacio.py` el test de l'escenari GS-07. (RF: RF-10 | GS: GS-07 | dependència: 1.11)
 
 - [ ] Tasca 1.13: Crear `templates/base.html` i `static/style.css` amb el layout comú, el fons i les taules. (RNF: RNF-05, RNF-06 | dependència: 1.12)
 
