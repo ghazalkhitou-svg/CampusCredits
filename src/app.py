@@ -33,7 +33,12 @@ def crear_app(ruta_bd=None):
             {**dict(activitat), "data_mostrar": data_a_mostrar(activitat["data"])}
             for activitat in db.obtenir_activitats(app.config["RUTA_BD"])
         ]
-        return render_template("activitats.html", activitats=activitats)
+        missatge = (
+            "Canvis desats correctament" if request.args.get("desat") else None
+        )
+        return render_template(
+            "activitats.html", activitats=activitats, missatge=missatge
+        )
 
     @app.route("/activitat/<int:id_activitat>/eliminar", methods=["GET", "POST"])
     def eliminar_activitat(id_activitat):
@@ -95,9 +100,7 @@ def crear_app(ruta_bd=None):
                 camps["estat"],
                 ruta_bd_actual,
             )
-            return redirect(
-                url_for("modificar_activitat", id_activitat=id_activitat)
-            )
+            return redirect(url_for("inici", desat="1"))
 
         return render_template(
             "modificacio.html",

@@ -36,7 +36,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.15: Aplicar el mateix format pels botons de cancelar o confirmar a la pantalla de la confirmació d'eliminar, al de desar de la pantalla de modificacions i al de tancar als missatges d'error. (RNF: RNF-02 | dependència: 1.14)
 
-- [] Tasca 1.16: Quan es desi una modificació, fer que es mostri una confirmació en verd i es torni a la pagina del llistat d'activitats.
+- [x] Tasca 1.16: Quan es desi una modificació, fer que es mostri una confirmació en verd i es torni a la pagina del llistat d'activitats.
 
 \## Increment 2:
 

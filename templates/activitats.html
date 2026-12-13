@@ -4,6 +4,9 @@
 
 {% block content %}
     <h2>Activitats</h2>
+    {% if missatge %}
+    <p class="missatge-confirmacio">{{ missatge }}</p>
+    {% endif %}
     <table>
         <thead>
             <tr>
