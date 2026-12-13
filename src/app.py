@@ -50,12 +50,21 @@ def crear_app(ruta_bd=None):
                     error="Cap camp pot estar buit",
                 )
 
+            credits = int(camps["credits"])
+            if credits <= 0:
+                return render_template(
+                    "modificacio.html",
+                    activitat={"id": id_activitat, **camps},
+                    data_mostrar=camps["data"],
+                    error="Els crèdits han de ser positius",
+                )
+
             db.actualitzar_activitat(
                 id_activitat,
                 camps["nom"],
                 camps["categoria"],
                 data_a_bd(camps["data"]),
-                int(camps["credits"]),
+                credits,
                 camps["estat"],
                 ruta_bd_actual,
             )
