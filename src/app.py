@@ -35,13 +35,28 @@ def crear_app(ruta_bd=None):
             abort(404)
 
         if request.method == "POST":
+            camps = {
+                "nom": request.form.get("nom", ""),
+                "categoria": request.form.get("categoria", ""),
+                "data": request.form.get("data", ""),
+                "credits": request.form.get("credits", ""),
+                "estat": request.form.get("estat", ""),
+            }
+            if any(not valor.strip() for valor in camps.values()):
+                return render_template(
+                    "modificacio.html",
+                    activitat={"id": id_activitat, **camps},
+                    data_mostrar=camps["data"],
+                    error="Cap camp pot estar buit",
+                )
+
             db.actualitzar_activitat(
                 id_activitat,
-                request.form["nom"],
-                request.form["categoria"],
-                data_a_bd(request.form["data"]),
-                int(request.form["credits"]),
-                request.form["estat"],
+                camps["nom"],
+                camps["categoria"],
+                data_a_bd(camps["data"]),
+                int(camps["credits"]),
+                camps["estat"],
                 ruta_bd_actual,
             )
             return redirect(

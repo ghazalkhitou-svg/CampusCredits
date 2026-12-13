@@ -14,7 +14,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.4: Crear a `test/test_modificacions.py` els tests dels escenaris GS-01 i GS-05. (RF: RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.3)
 
-- [ ] Tasca 1.5: Implementar la validació de camps buits en modificar. (RF: RF-05 | GS: GS-02 | dependència: 1.4)
+- [x] Tasca 1.5: Implementar la validació de camps buits en modificar. (RF: RF-05 | GS: GS-02 | dependència: 1.4)
 
 - [ ] Tasca 1.6: Afegir a `test/test_modificacions.py` el test de l'escenari GS-02. (RF: RF-05 | GS: GS-02 | dependència: 1.5)
 
