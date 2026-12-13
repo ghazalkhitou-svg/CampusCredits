@@ -10,7 +10,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.2: Implementar a `src/db.py` les funcions per obtenir una activitat per id i per actualitzar-la. (RF: RF-03, RF-07, RF-08 | dependència: 1.1)
 
-- [ ] Tasca 1.3: Implementar la pantalla de modificació, que mostra el formulari omplert amb les dades actuals i desa els canvis vàlids sense modificar l'id. (RF: RF-03, RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.2)
+- [x] Tasca 1.3: Implementar la pantalla de modificació, que mostra el formulari omplert amb les dades actuals i desa els canvis vàlids sense modificar l'id. (RF: RF-03, RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.2)
 
 - [ ] Tasca 1.4: Crear a `test/test_modificacions.py` els tests dels escenaris GS-01 i GS-05. (RF: RF-04, RF-07, RF-08 | GS: GS-01, GS-05 | dependència: 1.3)
 
