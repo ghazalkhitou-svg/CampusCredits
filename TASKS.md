@@ -38,8 +38,44 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.16: Quan es desi una modificació, fer que es mostri una confirmació en verd i es torni a la pagina del llistat d'activitats.
 
-\## Increment 2:
 
+- [x] Tasca 1.17: Implementar la funció d'inserció d'activitats a `src/db.py` amb generació automàtica de l'identificador. (RF-01, RF-12, RF-15 | dependència: 1.1)
 
+- [x] Tasca 1.18: Implementar la ruta Flask i el formulari HTML d'alta d'activitats, incloent-hi les validacions de camps obligatoris, crèdits, data i estat. (RF-12, RF-13, RF-14, RF-15, RF-18 | GS-08, GS-09, GS-10, GS-13 | dependència: 1.17)
 
-\### Tasques d'Execució:
+- [x] Tasca 1.19: Crear `test/test_alta.py` amb els tests dels escenaris GS-08, GS-09, GS-10 i GS-13, utilitzant una base de dades temporal. (dependència: 1.18)
+
+- [x] Tasca 1.20: Completar el llistat existent, incorporar el botó "Afegir activitat" i mostrar un missatge quan el registre sigui buit. (RF-12, RF-16, RF-17 | GS-11, GS-12 | dependència: 1.18)
+
+- [x] Tasca 1.21: Crear `test/test_llistat.py` amb els tests dels escenaris GS-11 i GS-12. (RF-16, RF-17 | dependència: 1.20)
+
+- [x] Tasca 1.22: Validar el MVP complet executant tots els tests de la primera iteració i comprovant les funcionalitats d'alta, consulta, modificació i eliminació. (RF-01–RF-18 | GS-01–GS-13 | dependències: 1.16, 1.19, 1.21)
+
+## Increment 2:
+
+Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de les activitats.
+
+### Tasques d'Execució:
+- [ ] Tasca 2.1: Crear a `src/db.py` la taula de l'objectiu a SQLite, amb valor per defecte 0 crèdits, i la funció per obtenir-lo. (RF: RF-12, RF-13 | GS: GS-15 | dependència: 1.14)
+
+- [ ] Tasca 2.2: Afegir a `test/test_objectiu.py` el test de l'escenari GS-15. (RF: RF-13 | GS: GS-15 | dependència: 2.1)
+
+- [ ] Tasca 2.3: Implementar a `src/db.py` la funció per desar l'objectiu, rebutjant valors negatius amb el missatge d'error corresponent. (RF: RF-12, RF-14, RF-15 | GS: GS-09 | dependència: 2.2)
+
+- [ ] Tasca 2.4: Afegir a `test/test_objectiu.py` el test de l'escenari GS-09. (RF: RF-15 | GS: GS-09 | dependència: 2.3)
+
+- [ ] Tasca 2.5: Implementar les funcions que calculen els crèdits reconeguts, pendents i que falten. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.4)
+
+- [ ] Tasca 2.6: Afegir a `test/test_objectiu.py` els tests de càlcul dels escenaris GS-11, GS-12, GS-13 i GS-14. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.5)
+
+- [ ] Tasca 2.7: Implementar la funció que calcula el percentatge amb un decimal, limitat a 100% i amb 100% si l'objectiu és 0. (RF: RF-21, RF-22, RF-23 | GS: GS-10, GS-12, GS-13 | dependència: 2.6)
+
+- [ ] Tasca 2.8: Afegir a `test/test_objectiu.py` els tests dels escenaris GS-10, GS-12 i GS-13 sobre el percentatge. (RF: RF-21, RF-22, RF-23 | GS: GS-10, GS-12, GS-13 | dependència: 2.7)
+
+- [ ] Tasca 2.9: Mostrar a sobre del llistat les estadístiques i la barra de progrés amb el percentatge. (RF: RF-19, RF-20, RF-21 | GS: GS-08, GS-11 | dependència: 2.8)
+
+- [ ] Tasca 2.10: Implementar la pantalla per establir o modificar l'objectiu (botó llapis). (RF: RF-14 | GS: GS-08 | dependència: 2.9)
+
+- [ ] Tasca 2.11: Afegir a `test/test_objectiu.py` els tests d'integració dels escenaris GS-08 i GS-11 sobre la pantalla. (RF: RF-14, RF-19, RF-20 | GS: GS-08, GS-11 | dependència: 2.10)
+
+- [ ] Tasca 2.12: Aplicar a `static/style.css` l'estil de les estadístiques, la barra, el llapis i el percentatge. (RNF: RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-13, RNF-14, RNF-15 | dependència: 2.11)
