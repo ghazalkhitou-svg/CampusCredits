@@ -52,8 +52,43 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 - [x] Tasca 1.22: Validar el MVP complet executant tots els tests de la primera iteració i comprovant les funcionalitats d'alta, consulta, modificació i eliminació. (RF-01–RF-18 | GS-01–GS-13 | dependències: 1.16, 1.19, 1.21)
 
 
-\## Increment 2:
+
+## Iteració 2
+
+### Resum de crèdits
+
+- [ ] Tasca 2.1: Implementar la funció obtenir_resum_credits() a src/db.py per calcular els totals de crèdits reconeguts i pendents, retornant zero quan no hi hagi activitats del corresponent estat.
+  (RF-19, RF-20, RF-22 | Dependència: 1.22)
+
+- [ ] Tasca 2.2: Crear proves unitàries de la funció obtenir_resum_credits() utilitzant una base de dades temporal.
+  (RF-19, RF-20, RF-22 | GS-14, GS-15, GS-16 | Dependència: 2.1)
+
+- [ ] Tasca 2.3: Integrar la funció obtenir_resum_credits() a la ruta principal de Flask i passar els totals globals a la plantilla HTML.
+  (RF-21, RF-29 | Dependència: 2.2)
+
+- [ ] Tasca 2.4: Incorporar a templates/activitats.html els indicadors visuals de crèdits reconeguts i pendents.
+  (RF-21, RF-22 | Dependència: 2.3)
+
+- [ ] Tasca 2.5: Crear tests d'integració del resum de crèdits a test/test_resum.py, comprovant la visualització dels totals i la seva actualització després d'una alta, modificació o eliminació.
+  (RF-19, RF-20, RF-21, RF-22, RF-29 | GS-14, GS-15, GS-16, GS-17, GS-24, GS-25 | Dependència: 2.4)
+
+### Filtratge d'activitats
+
+- [ ] Tasca 2.6: Ampliar les consultes de src/db.py per permetre el filtratge d'activitats per categoria, estat o ambdós criteris mitjançant consultes SQL parametritzades.
+  (RF-23, RF-24, RF-25 | Dependència: 2.5)
+
+- [ ] Tasca 2.7: Adaptar la ruta principal de Flask per rebre els filtres mitjançant paràmetres GET, mantenint el resum global de crèdits independent dels filtres.
+  (RF-23, RF-24, RF-25, RF-28 | Dependència: 2.6)
+
+- [ ] Tasca 2.8: Incorporar els selectors de categoria i estat, el botó "Netejar filtres" i el missatge informatiu quan no hi hagi resultats a la plantilla del llistat.
+  (RF-23, RF-24, RF-25, RF-26, RF-27 | Dependència: 2.7)
+
+- [ ] Tasca 2.9: Crear test/test_filtres.py amb proves dels filtres individuals, combinats, restabliment, absència de resultats i independència del resum global.
+  (RF-23 a RF-28 | GS-18 a GS-23 | Dependència: 2.8)
+
+### Validació
+
+- [ ] Tasca 2.10: Executar totes les proves automatitzades, verificar manualment les noves funcionalitats, comprovar que el CRUD continua funcionant i revisar la coherència amb el diagrama de seqüència.
+  (RF-01 a RF-29 | GS-01 a GS-25 | Dependències: 2.5, 2.9)
 
 
-
-\### Tasques d'Execució:
