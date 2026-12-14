@@ -115,3 +115,41 @@ def test_gs13_percentatge_superior_objectiu(tmp_path):
     db.desar_objectiu(5, ruta_bd)
 
     assert db.calcular_percentatge_objectiu(ruta_bd) == 100.0
+
+
+def test_gs08_fixacio_objectiu_pantalla(tmp_path):
+    """GS-08: fixar objectiu a 10 el desa i mostra estadístiques."""
+    ruta_bd = _crear_bd_amb_activitats(tmp_path, ACTIVITATS_GS11_13)
+    app = crear_app(ruta_bd)
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    resposta = client.post(
+        "/objectiu", data={"credits_objectiu": "10"}, follow_redirects=True
+    )
+    html = resposta.get_data(as_text=True)
+
+    assert resposta.status_code == 200
+    assert db.obtenir_objectiu(ruta_bd) == 10
+    assert "7 ECTS" in html
+    assert "5 ECTS" in html
+    assert "3 ECTS" in html
+    assert "70,0%" in html
+
+
+def test_gs11_estadistiques_pantalla(tmp_path):
+    """GS-11: amb objectiu 20 la pantalla mostra estadístiques i 35,0%."""
+    ruta_bd = _crear_bd_amb_activitats(tmp_path, ACTIVITATS_GS11_13)
+    db.desar_objectiu(20, ruta_bd)
+    app = crear_app(ruta_bd)
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    resposta = client.get("/")
+    html = resposta.get_data(as_text=True)
+
+    assert resposta.status_code == 200
+    assert "7 ECTS" in html
+    assert "5 ECTS" in html
+    assert "13 ECTS" in html
+    assert "35,0%" in html
