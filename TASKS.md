@@ -78,4 +78,4 @@ Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de 
 
 - [x] Tasca 2.11: Afegir a `test/test_objectiu.py` els tests d'integració dels escenaris GS-08 i GS-11 sobre la pantalla. (RF: RF-14, RF-19, RF-20 | GS: GS-08, GS-11 | dependència: 2.10)
 
-- [ ] Tasca 2.12: Aplicar a `static/style.css` l'estil de les estadístiques, la barra, el llapis i el percentatge. (RNF: RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-13, RNF-14, RNF-15 | dependència: 2.11)
+- [X] Tasca 2.12: Aplicar a `static/style.css` l'estil de les estadístiques, la barra, el llapis i el percentatge. (RNF: RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-13, RNF-14, RNF-15 | dependència: 2.11)
