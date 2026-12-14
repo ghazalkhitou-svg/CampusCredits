@@ -57,6 +57,20 @@ def obtenir_objectiu(ruta_bd=None):
         return fila["creditsObjectiu"]
 
 
+def desar_objectiu(credits_objectiu, ruta_bd=None):
+    """Desa l'objectiu de crèdits. Rebutja valors negatius."""
+    if int(credits_objectiu) < 0:
+        raise ValueError("Els crèdits de l'objectiu han de ser positius o zero")
+
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        connexio.execute(
+            "INSERT INTO objectiu (id, creditsObjectiu) VALUES (1, ?) "
+            "ON CONFLICT(id) DO UPDATE SET creditsObjectiu = excluded.creditsObjectiu",
+            (int(credits_objectiu),),
+        )
+        connexio.commit()
+
+
 def obtenir_activitat(id_activitat, ruta_bd=None):
     """Retorna l'activitat amb l'id indicat o None si no existeix."""
     with closing(obtenir_connexio(ruta_bd)) as connexio:
