@@ -106,7 +106,7 @@ sequenceDiagram
         N-->>E: Mostrar resultats
     else No hi ha activitats coincidents
         F-->>N: HTTP 200 - Resum i missatge informatiu
-        N-->>E: No s'han trobat activitats
+        N-->>E: No s'han trobat activitats amb aquests filtres
     end
 
     E->>N: Prémer Netejar filtres
