@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Activitats{% endblock %}
+
+{% block content %}
+    <h2>Activitats</h2>
+    <p><a class="boto" href="{{ url_for('afegir_activitat') }}">Afegir activitat</a></p>
+    {% if missatge %}
+    <p class="missatge-confirmacio">{{ missatge }}</p>
+    {% endif %}
+    {% if activitats %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Crèdits</th>
+                <th>Estat</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for activitat in activitats %}
+            <tr>
+                <td>{{ activitat['nom'] }}</td>
+                <td>{{ activitat['categoria'] }}</td>
+                <td>{{ activitat['data_mostrar'] }}</td>
+                <td>{{ activitat['credits'] }}</td>
+                <td><span class="estat estat-{{ activitat['estat'] }}">{{ activitat['estat'] }}</span></td>
+                <td class="accions">
+                    <a class="boto" href="{{ url_for('modificar_activitat', id_activitat=activitat['id']) }}">Modificar</a>
+                    <a class="boto" href="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hi ha activitats registrades</p>
+    {% endif %}
+{% endblock %}

@@ -28,6 +28,7 @@ Entorn de desenvolupament i control de versions: Docker, Git i GitHub. L’aplic
 - Cada escenari Gherkin de `SPECIFICATIONS.md` ha de tenir almenys un test a `test/`
 
 ## Restriccions de Desenvolupament
+- Crea ÚNICAMENT els tests que indiqui la tasca actual de `TASKS.md`. No creïs fitxers de test ni tests addicionals que no es demanin
 - El model de dades (taules, camps i tipus) ha de seguir exactament el diagrama de classes Mermaid de `SPECIFICATIONS.md`. No afegeixis, eliminis ni reanomenis entitats o atributs sense autorització explícita de l'usuari.
 - Només pots crear o modificar fitxers a `src/`, `templates/`, `static/`, `test/` i `data/`.
 - No instal·lis llibreries externes no autoritzades (només Flask i pytest).

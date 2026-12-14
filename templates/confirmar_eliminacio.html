@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar eliminació{% endblock %}
+
+{% block content %}
+    <h2>Confirmar eliminació</h2>
+    <p>Segur que vols eliminar l'activitat "{{ activitat['nom'] }}" ({{ data_mostrar }})?</p>
+    <form method="post" action="{{ url_for('eliminar_activitat', id_activitat=activitat['id']) }}">
+        <button type="submit" class="boto">Confirmar</button>
+    </form>
+    <a class="boto" href="{{ url_for('inici') }}">Cancel·lar</a>
+{% endblock %}
