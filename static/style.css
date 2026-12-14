@@ -98,3 +98,71 @@ td.accions {
     color: #2e7d32;
     font-weight: bold;
 }
+
+.estadistiques {
+    margin: 1rem 0 1.5rem;
+}
+
+.estadistiques-dades {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.estatistica {
+    min-width: 10rem;
+}
+
+.titol-estadistica {
+    margin: 0;
+    font-weight: bold;
+    color: #0d2f5a;
+}
+
+.valor-estadistica {
+    margin: 0.25rem 0 0;
+    font-size: 1.1rem;
+}
+
+.valor-reconegut {
+    color: #1565c0;
+    font-weight: bold;
+}
+
+.valor-pendent {
+    color: #ef6c00;
+    font-weight: bold;
+}
+
+.boto-llapis {
+    color: #1565c0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+}
+
+.progres {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.barra-progres {
+    flex: 1;
+    height: 14px;
+    background-color: #d6e6f3;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.barra-progres-omplerta {
+    height: 100%;
+    background-color: #1565c0;
+}
+
+.percentatge-progres {
+    margin: 0;
+    min-width: 3.5rem;
+    text-align: right;
+}

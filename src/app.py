@@ -39,7 +39,7 @@ def crear_app(ruta_bd=None):
                 ruta_bd_actual, categoria=categoria, estat=estat
             )
         ]
-        resum = db.obtenir_resum_credits(ruta_bd_actual)
+        estadistiques = db.obtenir_estadistiques(ruta_bd_actual)
         categories = db.obtenir_categories(ruta_bd_actual)
         missatge = (
             "Canvis desats correctament" if request.args.get("desat") else None
@@ -47,7 +47,7 @@ def crear_app(ruta_bd=None):
         return render_template(
             "activitats.html",
             activitats=activitats,
-            resum=resum,
+            estadistiques=estadistiques,
             missatge=missatge,
             categories=categories,
             categoria_seleccionada=categoria or "",
@@ -188,6 +188,30 @@ def crear_app(ruta_bd=None):
             "modificacio.html",
             activitat=activitat,
             data_mostrar=data_a_mostrar(activitat["data"]),
+        )
+
+    @app.route("/objectiu", methods=["GET", "POST"])
+    def modificar_objectiu():
+        """Mostra i desa el formulari de l'objectiu de crèdits."""
+        ruta_bd_actual = app.config["RUTA_BD"]
+        if request.method == "POST":
+            valor = request.form.get("credits_objectiu", "").strip()
+            try:
+                credits = int(valor)
+            except ValueError:
+                return render_template(
+                    "objectiu.html",
+                    objectiu=valor,
+                    error="Els crèdits de l'objectiu han de ser positius o zero",
+                )
+            try:
+                db.desar_objectiu(credits, ruta_bd_actual)
+            except ValueError as exc:
+                return render_template("objectiu.html", objectiu=valor, error=str(exc))
+            return redirect(url_for("inici"))
+
+        return render_template(
+            "objectiu.html", objectiu=db.obtenir_objectiu(ruta_bd_actual)
         )
 
     return app

@@ -91,4 +91,32 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 - [x] Tasca 2.10: Executar totes les proves automatitzades, verificar manualment les noves funcionalitats, comprovar que el CRUD continua funcionant i revisar la coherència amb el diagrama de seqüència.
   (RF-01 a RF-29 | GS-01 a GS-25 | Dependències: 2.5, 2.9)
 
+### Objectiu i progrés
 
+- [x] Tasca 2.11: Crear a `src/db.py` la taula de l'objectiu a SQLite, amb valor per defecte 0 crèdits, i la funció per obtenir-lo. (RF: RF-30, RF-31 | GS: GS-33 | dependència: 1.22)
+
+- [x] Tasca 2.12: Afegir a `test/test_objectiu.py` el test de l'escenari GS-33. (RF: RF-31 | GS: GS-33 | dependència: 2.11)
+
+- [x] Tasca 2.13: Implementar a `src/db.py` la funció per desar l'objectiu, rebutjant valors negatius amb el missatge d'error corresponent. (RF: RF-30, RF-32, RF-33 | GS: GS-27 | dependència: 2.12)
+
+- [x] Tasca 2.14: Afegir a `test/test_objectiu.py` el test de l'escenari GS-27. (RF: RF-33 | GS: GS-27 | dependència: 2.13)
+
+- [x] Tasca 2.15: Integrar el càlcul dels crèdits reconeguts i pendents amb obtenir_resum_credits() i calcular els crèdits que falten. (RF: RF-19, RF-20, RF-34 | GS: GS-29, GS-30, GS-31, GS-32 | dependències: 2.14, 2.1, 2.2)
+
+- [x] Tasca 2.16: Afegir a `test/test_objectiu.py` els tests de càlcul dels escenaris GS-29, GS-30, GS-31 i GS-32. (RF: RF-19, RF-20, RF-34 | GS: GS-29, GS-30, GS-31, GS-32 | dependència: 2.15)
+
+- [x] Tasca 2.17: Implementar la funció que calcula el percentatge amb un decimal, limitat a 100% i amb 100% si l'objectiu és 0. (RF: RF-37, RF-38, RF-39 | GS: GS-28, GS-30, GS-31 | dependència: 2.16)
+
+- [x] Tasca 2.18: Afegir a `test/test_objectiu.py` els tests dels escenaris GS-28, GS-30 i GS-31 sobre el percentatge. (RF: RF-37, RF-38, RF-39 | GS: GS-28, GS-30, GS-31 | dependència: 2.17)
+
+- [x] Tasca 2.19: Mostrar a sobre del llistat les estadístiques i la barra de progrés amb el percentatge. (RF: RF-21, RF-35, RF-36, RF-37 | GS: GS-26, GS-29 | dependència: 2.18)
+
+- [x] Tasca 2.20: Implementar la pantalla per establir o modificar l'objectiu (botó llapis). (RF: RF-32 | GS: GS-26 | dependència: 2.19)
+
+- [x] Tasca 2.21: Afegir a `test/test_objectiu.py` els tests d'integració dels escenaris GS-26 i GS-29 sobre la pantalla. (RF: RF-21, RF-32, RF-35, RF-36 | GS: GS-26, GS-29 | dependència: 2.20)
+
+- [x] Tasca 2.22: Aplicar a `static/style.css` l'estil de les estadístiques, la barra, el llapis i el percentatge. (RNF: RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-13, RNF-14, RNF-15 | dependència: 2.21)
+
+### Integració final
+
+- [ ] Tasca 2.23: Verificar conjuntament l'alta, consulta, modificació, eliminació, filtres, resum global i objectiu amb la barra de progrés. Executar tots els tests i revisar la traçabilitat i els models. (RF-01 a RF-39 | RNF-01 a RNF-15 | GS-01 a GS-33 | dependències: 2.10, 2.22)

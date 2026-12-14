@@ -109,5 +109,5 @@ def test_gs23_resum_global_independent_dels_filtres(tmp_path):
     assert resposta.status_code == 200
     assert "Curs angles B2" in html
     assert "Taller de programació" not in html
-    assert "<strong>Crèdits reconeguts:</strong> 5" in html
-    assert "<strong>Crèdits pendents:</strong> 7" in html
+    assert "<p class=\"valor-estadistica valor-reconegut\">5 ECTS</p>" in html
+    assert "<p class=\"valor-estadistica valor-pendent\">7 ECTS</p>" in html

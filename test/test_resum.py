@@ -76,8 +76,8 @@ def _inserir_fixtures_resum(ruta_bd):
 
 def _assert_resum_a_pagina(html, reconeguts, pendents):
     """Comprova que la pàgina mostra els totals del resum."""
-    assert f"<strong>Crèdits reconeguts:</strong> {reconeguts}" in html
-    assert f"<strong>Crèdits pendents:</strong> {pendents}" in html
+    assert f"<p class=\"valor-estadistica valor-reconegut\">{reconeguts} ECTS</p>" in html
+    assert f"<p class=\"valor-estadistica valor-pendent\">{pendents} ECTS</p>" in html
 
 
 def test_gs14_gs15_gs16_resum_visible_a_pagina_principal(tmp_path):

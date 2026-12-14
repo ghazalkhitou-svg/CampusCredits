@@ -14,15 +14,14 @@ barra de progrés. Els crèdits pendents no comptaran com a reconeguts.
 
 ## 2. User Stories (Històries d'Usuari)
 
-### Iteracio 1
+### Iteració 1
 - US-01: Com a estudiant, vull corregir les dades d'una activitat (nom, categoria, data o crèdits) per tal de rectificar els errors comesos en registrar-la.
 - US-02: Com a estudiant, vull canviar l'estat de reconeixement d'una activitat per tal que els meus crèdits reconeguts reflecteixin la meva situació real.
 - US-03: Com a estudiant, vull eliminar una activitat per tal de mantenir el meu registre net quan ja no la faig.
 - US-04: Com a estudiant, vull registrar les meves activitats extracurriculars per tal de fer un seguiment dels crèdits universitaris que puc obtenir.
 - US-05: Com a estudiant, vull consultar les activitats registrades per tal de conèixer les activitats realitzades i el seu estat de reconeixement.
 
-## Iteració 2
-### Històries d'usuari
+### Iteració 2
 **US-06 — Resum de crèdits**:Com a estudiant, vull consultar el total de crèdits
 reconeguts i pendents per conèixer la meva situació
 acadèmica respecte als crèdits extracurriculars.
@@ -30,6 +29,10 @@ acadèmica respecte als crèdits extracurriculars.
 **US-07 — Filtratge d'activitats**:Com a estudiant, vull filtrar les activitats per
 categoria i estat de reconeixement per trobar
 fàcilment les activitats que m'interessen.
+
+- US-08: Com a estudiant, vull poder fixar un objectiu de nombre de crèdits per tal de tenir una meta clara de quant crèdits assolir.
+- US-09: Com a estudiant, vull poder visualitzar una barra que mostri el progrés del meu objectiu per tal de mantenir seguiment del meu progrès de manera ràpida.
+- US-10: Com a estudiant, vull poder modificar el meu objectiu per tal de que reflecteixi la meva situació actual en cas de que canviï.
 
 ## 3. Models(Mermaid)
 ```mermaid
@@ -52,8 +55,8 @@ classDiagram
 
 ### Diagrama de seqüència — Iteració 2
 
-Consulta del resum global de crèdits i filtratge d'activitats.
-(US-06, US-07; RF-19 a RF-28).
+Consulta del resum global de crèdits, objectiu, progrés i filtratge d'activitats.
+(US-06 a US-10; RF-19 a RF-28, RF-30 a RF-39).
 
 ```mermaid
 sequenceDiagram
@@ -66,15 +69,18 @@ sequenceDiagram
     E->>N: Accedir a CampusCredits
     N->>F: GET /
 
-    F->>D: obtenir_resum_credits()
-    D->>BD: Consultar suma de crèdits per estat
-    BD-->>D: Totals per estat
-    D-->>F: Crèdits reconeguts i pendents
-
-    F->>D: Consultar totes les activitats
+    F->>D: obtenir_activitats(sense filtres)
     D->>BD: SELECT activitats
     BD-->>D: Activitats registrades
     D-->>F: Llistat d'activitats
+    F->>D: obtenir_estadistiques()
+    D->>BD: Consultar totals globals i objectiu
+    BD-->>D: Totals per estat i objectiu
+    D-->>F: Totals, objectiu, restants i percentatge
+    F->>D: obtenir_categories()
+    D->>BD: SELECT DISTINCT categoria
+    BD-->>D: Categories
+    D-->>F: Categories disponibles
 
     F-->>N: HTTP 200 - Resum i llistat HTML
     N-->>E: Mostrar pàgina principal
@@ -82,15 +88,18 @@ sequenceDiagram
     E->>N: Seleccionar categoria i/o estat
     N->>F: GET /?categoria=...&estat=...
 
-    F->>D: obtenir_resum_credits()
-    D->>BD: Consultar totals globals sense filtres
-    BD-->>D: Totals per estat
-    D-->>F: Resum global
-
-    F->>D: Consultar activitats amb filtres
+    F->>D: obtenir_activitats(categoria, estat)
     D->>BD: SELECT activitats amb WHERE
     BD-->>D: Resultats de la consulta
     D-->>F: Activitats filtrades
+    F->>D: obtenir_estadistiques()
+    D->>BD: Consultar totals globals i objectiu sense filtres
+    BD-->>D: Totals i objectiu
+    D-->>F: Estadístiques globals
+    F->>D: obtenir_categories()
+    D->>BD: SELECT DISTINCT categoria
+    BD-->>D: Categories
+    D-->>F: Categories disponibles
 
     alt Hi ha activitats coincidents
         F-->>N: HTTP 200 - Resum i llistat filtrat
@@ -110,7 +119,7 @@ sequenceDiagram
 
 ## 4. Requisits
 
-### Iteracio 1
+### Iteració 1
 - RF-01: El sistema CampusCredits ha de guardar les activitats en una base de dades SQLite local.
 - RF-02: Si la base de dades no existeix, el sistema CampusCredits ha de crear-la amb la taula d'activitats buida.
 - RF-03: El sistema CampusCredits ha de proveir a l'estudiant la capacitat de modificar el nom, la categoria, la data, els crèdits i l'estat d'una activitat existent.
@@ -176,9 +185,29 @@ sequenceDiagram
   mostrats després de cada alta, modificació
   o eliminació correcta d'una activitat.
 
+- RF-30: El sistema CampusCredits ha de guardar l'objectiu de crèdits de l'estudiant a la base de dades.
+- RF-31: Si l'estudiant no ha fixat cap objectiu, el sistema CampusCredits ha de considerar l'objectiu com a 0 crèdits.
+- RF-32: El sistema CampusCredits ha de proveir a l'estudiant la capacitat d'establir i modificar el seu objectiu de crèdits.
+- RF-33: Si l'objectiu introduït és negatiu, el sistema CampusCredits no ha de desar-lo i ha de mostrar el missatge d'error "Els crèdits de l'objectiu han de ser positius o zero".
+- RF-34: El sistema CampusCredits ha de calcular els crèdits que falten com la resta entre l'objectiu i els crèdits reconeguts, o zero si els crèdits reconeguts igualen o superen l'objectiu.
+- RF-35: El sistema CampusCredits ha de mostrar una barra de progrés amb els crèdits reconeguts respecte de l'objectiu.
+- RF-36: El sistema CampusCredits ha de mostrar l'objectiu i els crèdits que falten, juntament amb els totals definits a RF-21.
+- RF-37: El sistema CampusCredits ha de mostrar el percentatge que representen els crèdits reconeguts respecte de l'objectiu.
+- RF-38: Si els crèdits reconeguts superen l'objectiu, el sistema CampusCredits ha de mostrar el percentatge com a 100%.
+- RF-39: Si l'objectiu és igual a zero, el sistema CampusCredits ha de mostrar el percentatge com a 100%.
+
+- RNF-08: El sistema CampusCredits ha de mostrar el botó per modificar l'objectiu com un llapis blau petit al costat de l'objectiu.
+- RNF-09: El sistema CampusCredits ha de mostrar les estadístiques dels crèdits a sobre de la barra de progrés.
+- RNF-10: El sistema CampusCredits ha de mostrar el percentatge a la dreta de la barra de progrés.
+- RNF-11: El sistema CampusCredits ha de mostrar els títols de les estadístiques ("Crèdits reconeguts", "Crèdits pendents" i "Falten per a l'objectiu") en negreta, de color blau molt fosc i amb la primera lletra en majúscula.
+- RNF-12: El sistema ha de situar el nombre de crèdits de cada estadística just a sota del seu títol.
+- RNF-13: El sistema CampusCredits ha de mostrar els crèdits reconeguts del mateix color blau que l'estat "reconegut" del llistat i els crèdits pendents del mateix color taronja que l'estat "pendent".
+- RNF-14: El sistema CampusCredits ha de mostrar els crèdits de les estadístiques amb el format "x ECTS", on x és el nombre de crèdits.
+- RNF-15: El sistema CampusCredits ha de mostrar el percentatge de la barra de progrés amb un decimal.
+
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 
-### Iteracio 1
+### Iteració 1
 - GS-01: Modificació correcta d'una activitat.
 Atès que la base de dades SQLite conté les següents activitats:
   | id | nom                         | categoria   | data       | credits | estat     |
@@ -306,7 +335,7 @@ Atès que la base de dades SQLite conté la següent activitat:
   i no registra l'activitat.
 
 
-### Interacio 2
+### Iteració 2
 
 ### Escenaris Gherkin
 
@@ -386,3 +415,70 @@ Atès que la base de dades SQLite conté la següent activitat:
   quan elimina correctament una activitat reconeguda de 3 crèdits,
   aleshores el sistema mostra 5 crèdits reconeguts
   i 4 crèdits pendents.
+
+- GS-26: Fixació correcta d'un objectiu (RF-30, RF-32, RF-19, RF-20, RF-34, RF-35, RF-36, RF-37).
+  Atès que la base de dades SQLite conté les següents activitats:
+  | id | nom                         | categoria   | data       | credits | estat     |
+  | 1  | Taller de programació       | Formació    | 01/10/2026 | 3       | reconegut |
+  | 2  | Voluntariat banc d'aliments | Voluntariat | 15/11/2026 | 2       | reconegut |
+  | 3  | Curs d'anglès B2            | Idiomes     | 10/01/2027 | 4       | pendent   |
+  | 4  | Torneig de bàsquet UAB      | Esport      | 20/03/2027 | 1       | pendent   |
+  | 5  | Jornada de ciberseguretat   | Formació    | 05/05/2027 | 2       | reconegut |
+
+  quan l'estudiant fixa l'objectiu a 10 crèdits, aleshores el sistema desa l'objectiu a la base de dades
+  i mostra "7 ECTS" de crèdits reconeguts, "5 ECTS" de crèdits pendents i "3 ECTS" per a l'objectiu
+  i mostra el percentatge "70,0%".
+
+- GS-27: Fixació d'un objectiu negatiu (RF-33).
+  Atès que l'objectiu fixat actualment és de 10 crèdits, quan l'estudiant fixa l'objectiu a -5 crèdits,
+  aleshores el sistema no desa el canvi i mostra el missatge d'error "Els crèdits de l'objectiu han de ser positius o zero" i l'objectiu continua sent de 10 crèdits.
+
+- GS-28: Mostrar estadístiques quan l'objectiu és igual a 0 (RF-39).
+  Atès que la base de dades SQLite conté les mateixes activitats que a GS-26
+  i l'objectiu fixat és de 0 crèdits, quan l'estudiant consulta les estadístiques,
+  aleshores el sistema mostra "7 ECTS" de crèdits reconeguts, "5 ECTS" de crèdits pendents i "0 ECTS" per a l'objectiu i mostra el percentatge "100,0%".
+
+- GS-29: Mostrar estadístiques quan el nombre de crèdits reconeguts és inferior a l'objectiu (RF-19, RF-20, RF-34, RF-37).
+  Atès que la base de dades SQLite conté les següents activitats:
+  | id | nom                         | categoria   | data       | credits | estat     |
+  | 1  | Taller de programació       | Formació    | 01/10/2026 | 3       | reconegut |
+  | 2  | Voluntariat banc d'aliments | Voluntariat | 15/11/2026 | 2       | reconegut |
+  | 3  | Curs d'anglès B2            | Idiomes     | 10/01/2027 | 4       | pendent   |
+  | 4  | Torneig de bàsquet UAB      | Esport      | 20/03/2027 | 1       | pendent   |
+  | 5  | Jornada de ciberseguretat   | Formació    | 05/05/2027 | 2       | reconegut |
+  i l'objectiu fixat és de 20 crèdits, quan l'estudiant consulta les estadístiques,
+  aleshores el sistema mostra "7 ECTS" de crèdits reconeguts, "5 ECTS" de crèdits pendents i "13 ECTS" per a l'objectiu i mostra el percentatge "35,0%".
+
+- GS-30: Mostrar estadístiques quan el nombre de crèdits reconeguts és igual a l'objectiu (RF-34, RF-37).
+  Atès que la base de dades SQLite conté les següents activitats:
+  | id | nom                         | categoria   | data       | credits | estat     |
+  | 1  | Taller de programació       | Formació    | 01/10/2026 | 3       | reconegut |
+  | 2  | Voluntariat banc d'aliments | Voluntariat | 15/11/2026 | 2       | reconegut |
+  | 3  | Curs d'anglès B2            | Idiomes     | 10/01/2027 | 4       | pendent   |
+  | 4  | Torneig de bàsquet UAB      | Esport      | 20/03/2027 | 1       | pendent   |
+  | 5  | Jornada de ciberseguretat   | Formació    | 05/05/2027 | 2       | reconegut |
+  i l'objectiu fixat és de 7 crèdits, quan l'estudiant consulta les estadístiques,
+  aleshores el sistema mostra "7 ECTS" de crèdits reconeguts, "5 ECTS" de crèdits pendents i "0 ECTS" per a l'objectiu i mostra el percentatge "100,0%".
+
+- GS-31: Mostrar estadístiques quan el nombre de crèdits reconeguts és superior a l'objectiu (RF-34, RF-38).
+  Atès que la base de dades SQLite conté les següents activitats:
+  | id | nom                         | categoria   | data       | credits | estat     |
+  | 1  | Taller de programació       | Formació    | 01/10/2026 | 3       | reconegut |
+  | 2  | Voluntariat banc d'aliments | Voluntariat | 15/11/2026 | 2       | reconegut |
+  | 3  | Curs d'anglès B2            | Idiomes     | 10/01/2027 | 4       | pendent   |
+  | 4  | Torneig de bàsquet UAB      | Esport      | 20/03/2027 | 1       | pendent   |
+  | 5  | Jornada de ciberseguretat   | Formació    | 05/05/2027 | 2       | reconegut |
+  i l'objectiu fixat és de 5 crèdits, quan l'estudiant consulta les estadístiques,
+  aleshores el sistema mostra "7 ECTS" de crèdits reconeguts, "5 ECTS" de crèdits pendents i "0 ECTS" per a l'objectiu i mostra el percentatge "100,0%".
+
+- GS-32: Mostrar estadístiques quan no hi ha cap crèdit reconegut (RF-19, RF-20, RF-34, RF-37).
+  Atès que la base de dades SQLite conté les següents activitats:
+  | id | nom                    | categoria | data       | credits | estat   |
+  | 3  | Curs d'anglès B2       | Idiomes   | 10/01/2027 | 4       | pendent |
+  i l'objectiu fixat és de 10 crèdits,
+  quan l'estudiant consulta les estadístiques, aleshores el sistema mostra "0 ECTS" de crèdits reconeguts, "4 ECTS" de crèdits pendents i "10 ECTS" per a l'objectiu i mostra el percentatge "0,0%".
+
+- GS-33: Objectiu per defecte quan l'estudiant no n'ha fixat cap (RF-31).
+  Atès que l'estudiant no ha fixat cap objectiu,
+  quan l'estudiant consulta les estadístiques,
+  aleshores el sistema mostra "0 ECTS" per a l'objectiu.
