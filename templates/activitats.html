@@ -19,7 +19,10 @@
             </div>
             <div class="estatistica">
                 <p class="titol-estadistica">Objectiu</p>
-                <p class="valor-estadistica">{{ estadistiques['objectiu'] }} ECTS</p>
+                <p class="valor-estadistica">
+                    {{ estadistiques['objectiu'] }} ECTS
+                    <a class="boto-llapis" href="{{ url_for('modificar_objectiu') }}" title="Modificar objectiu">&#9998;</a>
+                </p>
             </div>
         </div>
         <div class="progres">

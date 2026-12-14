@@ -119,6 +119,30 @@ def crear_app(ruta_bd=None):
             data_mostrar=data_a_mostrar(activitat["data"]),
         )
 
+    @app.route("/objectiu", methods=["GET", "POST"])
+    def modificar_objectiu():
+        """Mostra i desa el formulari de l'objectiu de crèdits."""
+        ruta_bd_actual = app.config["RUTA_BD"]
+        if request.method == "POST":
+            valor = request.form.get("credits_objectiu", "").strip()
+            try:
+                credits = int(valor)
+            except ValueError:
+                return render_template(
+                    "objectiu.html",
+                    objectiu=valor,
+                    error="Els crèdits de l'objectiu han de ser positius o zero",
+                )
+            try:
+                db.desar_objectiu(credits, ruta_bd_actual)
+            except ValueError as exc:
+                return render_template("objectiu.html", objectiu=valor, error=str(exc))
+            return redirect(url_for("inici"))
+
+        return render_template(
+            "objectiu.html", objectiu=db.obtenir_objectiu(ruta_bd_actual)
+        )
+
     return app
 
 

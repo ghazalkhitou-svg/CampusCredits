@@ -74,7 +74,7 @@ Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de 
 
 - [x] Tasca 2.9: Mostrar a sobre del llistat les estadístiques i la barra de progrés amb el percentatge. (RF: RF-19, RF-20, RF-21 | GS: GS-08, GS-11 | dependència: 2.8)
 
-- [ ] Tasca 2.10: Implementar la pantalla per establir o modificar l'objectiu (botó llapis). (RF: RF-14 | GS: GS-08 | dependència: 2.9)
+- [x] Tasca 2.10: Implementar la pantalla per establir o modificar l'objectiu (botó llapis). (RF: RF-14 | GS: GS-08 | dependència: 2.9)
 
 - [ ] Tasca 2.11: Afegir a `test/test_objectiu.py` els tests d'integració dels escenaris GS-08 i GS-11 sobre la pantalla. (RF: RF-14, RF-19, RF-20 | GS: GS-08, GS-11 | dependència: 2.10)
 
