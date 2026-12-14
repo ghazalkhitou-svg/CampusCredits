@@ -66,6 +66,20 @@ def inserir_activitat(nom, categoria, data, credits, estat, ruta_bd=None):
         return cursor.lastrowid
 
 
+def obtenir_resum_credits(ruta_bd=None):
+    """Retorna el resum global de crèdits reconeguts i pendents."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        fila = connexio.execute(
+            "SELECT "
+            "COALESCE(SUM(CASE WHEN estat = 'reconegut' THEN credits ELSE 0 END), 0) "
+            "AS reconeguts, "
+            "COALESCE(SUM(CASE WHEN estat = 'pendent' THEN credits ELSE 0 END), 0) "
+            "AS pendents "
+            "FROM activitats"
+        ).fetchone()
+    return {"reconeguts": fila["reconeguts"], "pendents": fila["pendents"]}
+
+
 def eliminar_activitat(id_activitat, ruta_bd=None):
     """Elimina l'activitat amb l'id indicat.
 

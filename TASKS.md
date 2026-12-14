@@ -57,7 +57,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 ### Resum de crèdits
 
-- [ ] Tasca 2.1: Implementar la funció obtenir_resum_credits() a src/db.py per calcular els totals de crèdits reconeguts i pendents, retornant zero quan no hi hagi activitats del corresponent estat.
+- [x] Tasca 2.1: Implementar la funció obtenir_resum_credits() a src/db.py per calcular els totals de crèdits reconeguts i pendents, retornant zero quan no hi hagi activitats del corresponent estat.
   (RF-19, RF-20, RF-22 | Dependència: 1.22)
 
 - [ ] Tasca 2.2: Crear proves unitàries de la funció obtenir_resum_credits() utilitzant una base de dades temporal.
