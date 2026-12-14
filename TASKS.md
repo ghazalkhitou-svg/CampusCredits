@@ -68,7 +68,7 @@ Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de 
 
 - [x] Tasca 2.6: Afegir a `test/test_objectiu.py` els tests de càlcul dels escenaris GS-11, GS-12, GS-13 i GS-14. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.5)
 
-- [ ] Tasca 2.7: Implementar la funció que calcula el percentatge amb un decimal, limitat a 100% i amb 100% si l'objectiu és 0. (RF: RF-21, RF-22, RF-23 | GS: GS-10, GS-12, GS-13 | dependència: 2.6)
+- [x] Tasca 2.7: Implementar la funció que calcula el percentatge amb un decimal, limitat a 100% i amb 100% si l'objectiu és 0. (RF: RF-21, RF-22, RF-23 | GS: GS-10, GS-12, GS-13 | dependència: 2.6)
 
 - [ ] Tasca 2.8: Afegir a `test/test_objectiu.py` els tests dels escenaris GS-10, GS-12 i GS-13 sobre el percentatge. (RF: RF-21, RF-22, RF-23 | GS: GS-10, GS-12, GS-13 | dependència: 2.7)
 

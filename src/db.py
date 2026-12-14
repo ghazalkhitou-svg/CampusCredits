@@ -101,6 +101,19 @@ def calcular_credits_falten(ruta_bd=None):
     return falten
 
 
+def calcular_percentatge_objectiu(ruta_bd=None):
+    """Retorna el percentatge de crèdits reconeguts respecte l'objectiu."""
+    objectiu = obtenir_objectiu(ruta_bd)
+    if objectiu == 0:
+        return 100.0
+
+    reconeguts = calcular_credits_reconeguts(ruta_bd)
+    percentatge = (reconeguts / objectiu) * 100
+    if percentatge > 100:
+        return 100.0
+    return round(percentatge, 1)
+
+
 def obtenir_activitat(id_activitat, ruta_bd=None):
     """Retorna l'activitat amb l'id indicat o None si no existeix."""
     with closing(obtenir_connexio(ruta_bd)) as connexio:
