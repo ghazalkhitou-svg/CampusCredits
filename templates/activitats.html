@@ -3,11 +3,58 @@
 {% block title %}Activitats{% endblock %}
 
 {% block content %}
+    <section class="estadistiques">
+        <div class="estadistiques-dades">
+            <div class="estatistica">
+                <p class="titol-estadistica">Crèdits reconeguts</p>
+                <p class="valor-estadistica valor-reconegut">{{ estadistiques['reconeguts'] }} ECTS</p>
+            </div>
+            <div class="estatistica">
+                <p class="titol-estadistica">Crèdits pendents</p>
+                <p class="valor-estadistica valor-pendent">{{ estadistiques['pendents'] }} ECTS</p>
+            </div>
+            <div class="estatistica">
+                <p class="titol-estadistica">Falten per a l'objectiu</p>
+                <p class="valor-estadistica">{{ estadistiques['falten'] }} ECTS</p>
+            </div>
+            <div class="estatistica">
+                <p class="titol-estadistica">Objectiu</p>
+                <p class="valor-estadistica">
+                    {{ estadistiques['objectiu'] }} ECTS
+                    <a class="boto-llapis" href="{{ url_for('modificar_objectiu') }}" title="Modificar objectiu">&#9998;</a>
+                </p>
+            </div>
+        </div>
+        <div class="progres">
+            <div class="barra-progres">
+                <div class="barra-progres-omplerta" style="width: {{ estadistiques['percentatge'] }}%;"></div>
+            </div>
+            <p class="percentatge-progres">{{ "%.1f"|format(estadistiques['percentatge'])|replace('.', ',') }}%</p>
+        </div>
+    </section>
+
     <h2>Activitats</h2>
     <p><a class="boto" href="{{ url_for('afegir_activitat') }}">Afegir activitat</a></p>
     {% if missatge %}
     <p class="missatge-confirmacio">{{ missatge }}</p>
     {% endif %}
+    <form method="get" action="{{ url_for('inici') }}" class="filtres">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+            <option value="">Totes</option>
+            {% for categoria in categories %}
+            <option value="{{ categoria }}"{% if categoria == categoria_seleccionada %} selected{% endif %}>{{ categoria }}</option>
+            {% endfor %}
+        </select>
+        <label for="estat">Estat</label>
+        <select id="estat" name="estat">
+            <option value="">Tots</option>
+            <option value="pendent"{% if estat_seleccionat == 'pendent' %} selected{% endif %}>pendent</option>
+            <option value="reconegut"{% if estat_seleccionat == 'reconegut' %} selected{% endif %}>reconegut</option>
+        </select>
+        <button type="submit" class="boto">Filtrar</button>
+        <a class="boto" href="{{ url_for('inici') }}">Netejar filtres</a>
+    </form>
     {% if activitats %}
     <table>
         <thead>
@@ -36,6 +83,8 @@
             {% endfor %}
         </tbody>
     </table>
+    {% elif categoria_seleccionada or estat_seleccionat %}
+    <p>No s'han trobat activitats amb aquests filtres</p>
     {% else %}
     <p>No hi ha activitats registrades</p>
     {% endif %}
