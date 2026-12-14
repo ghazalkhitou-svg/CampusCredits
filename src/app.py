@@ -1,5 +1,6 @@
 """Aplicació web CampusCredits."""
 
+from datetime import datetime
 from pathlib import Path
 
 from flask import Flask, abort, redirect, render_template, request, url_for
@@ -39,6 +40,74 @@ def crear_app(ruta_bd=None):
         return render_template(
             "activitats.html", activitats=activitats, missatge=missatge
         )
+
+    @app.route("/activitat/nova", methods=["GET", "POST"])
+    def afegir_activitat():
+        """Mostra i desa el formulari d'alta d'una activitat."""
+        ruta_bd_actual = app.config["RUTA_BD"]
+        camps_buits = {
+            "nom": "",
+            "categoria": "",
+            "data": "",
+            "credits": "",
+            "estat": "",
+        }
+
+        if request.method == "POST":
+            camps = {
+                "nom": request.form.get("nom", ""),
+                "categoria": request.form.get("categoria", ""),
+                "data": request.form.get("data", ""),
+                "credits": request.form.get("credits", ""),
+                "estat": request.form.get("estat", ""),
+            }
+            if any(not valor.strip() for valor in camps.values()):
+                return render_template(
+                    "afegir_activitat.html",
+                    activitat=camps,
+                    error="Cap camp pot estar buit",
+                )
+
+            if not camps["credits"].strip().isdigit():
+                return render_template(
+                    "afegir_activitat.html",
+                    activitat=camps,
+                    error="Els crèdits han de ser un nombre enter positiu",
+                )
+            credits = int(camps["credits"])
+            if credits <= 0:
+                return render_template(
+                    "afegir_activitat.html",
+                    activitat=camps,
+                    error="Els crèdits han de ser un nombre enter positiu",
+                )
+
+            try:
+                data = datetime.strptime(camps["data"].strip(), "%d/%m/%Y")
+            except ValueError:
+                return render_template(
+                    "afegir_activitat.html",
+                    activitat=camps,
+                    error="La data ha de ser vàlida en format dd/mm/aaaa",
+                )
+            if camps["estat"] not in ("pendent", "reconegut"):
+                return render_template(
+                    "afegir_activitat.html",
+                    activitat=camps,
+                    error="Estat no vàlid: cal indicar pendent o reconegut",
+                )
+
+            db.inserir_activitat(
+                camps["nom"].strip(),
+                camps["categoria"].strip(),
+                data.strftime("%Y-%m-%d"),
+                credits,
+                camps["estat"],
+                ruta_bd_actual,
+            )
+            return redirect(url_for("inici"))
+
+        return render_template("afegir_activitat.html", activitat=camps_buits)
 
     @app.route("/activitat/<int:id_activitat>/eliminar", methods=["GET", "POST"])
     def eliminar_activitat(id_activitat):

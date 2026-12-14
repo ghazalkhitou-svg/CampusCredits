@@ -54,6 +54,18 @@ def obtenir_activitats(ruta_bd=None):
         ).fetchall()
 
 
+def inserir_activitat(nom, categoria, data, credits, estat, ruta_bd=None):
+    """Insereix una activitat i retorna l'identificador generat."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        cursor = connexio.execute(
+            "INSERT INTO activitats (nom, categoria, data, credits, estat) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (nom, categoria, data, credits, estat),
+        )
+        connexio.commit()
+        return cursor.lastrowid
+
+
 def eliminar_activitat(id_activitat, ruta_bd=None):
     """Elimina l'activitat amb l'id indicat.
 

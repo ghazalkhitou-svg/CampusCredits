@@ -39,9 +39,9 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 - [x] Tasca 1.16: Quan es desi una modificació, fer que es mostri una confirmació en verd i es torni a la pagina del llistat d'activitats.
 
 
-- [ ] Tasca 1.17: Implementar la funció d'inserció d'activitats a `src/db.py` amb generació automàtica de l'identificador. (RF-01, RF-12, RF-15 | dependència: 1.1)
+- [x] Tasca 1.17: Implementar la funció d'inserció d'activitats a `src/db.py` amb generació automàtica de l'identificador. (RF-01, RF-12, RF-15 | dependència: 1.1)
 
-- [ ] Tasca 1.18: Implementar la ruta Flask i el formulari HTML d'alta d'activitats, incloent-hi les validacions de camps obligatoris, crèdits, data i estat. (RF-12, RF-13, RF-14, RF-15, RF-18 | GS-08, GS-09, GS-10, GS-13 | dependència: 1.17)
+- [x] Tasca 1.18: Implementar la ruta Flask i el formulari HTML d'alta d'activitats, incloent-hi les validacions de camps obligatoris, crèdits, data i estat. (RF-12, RF-13, RF-14, RF-15, RF-18 | GS-08, GS-09, GS-10, GS-13 | dependència: 1.17)
 
 - [ ] Tasca 1.19: Crear `test/test_alta.py` amb els tests dels escenaris GS-08, GS-09, GS-10 i GS-13, utilitzant una base de dades temporal. (dependència: 1.18)
 
