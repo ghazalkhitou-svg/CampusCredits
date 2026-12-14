@@ -49,7 +49,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.21: Crear `test/test_llistat.py` amb els tests dels escenaris GS-11 i GS-12. (RF-16, RF-17 | dependència: 1.20)
 
-- [ ] Tasca 1.22: Validar el MVP complet executant tots els tests de la primera iteració i comprovant les funcionalitats d'alta, consulta, modificació i eliminació. (RF-01–RF-18 | GS-01–GS-13 | dependències: 1.16, 1.19, 1.21)
+- [x] Tasca 1.22: Validar el MVP complet executant tots els tests de la primera iteració i comprovant les funcionalitats d'alta, consulta, modificació i eliminació. (RF-01–RF-18 | GS-01–GS-13 | dependències: 1.16, 1.19, 1.21)
 
 
 \## Increment 2:
