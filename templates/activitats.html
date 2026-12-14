@@ -4,6 +4,10 @@
 
 {% block content %}
     <h2>Activitats</h2>
+    <div class="resum-credits">
+        <p><strong>Crèdits reconeguts:</strong> {{ resum['reconeguts'] }}</p>
+        <p><strong>Crèdits pendents:</strong> {{ resum['pendents'] }}</p>
+    </div>
     <p><a class="boto" href="{{ url_for('afegir_activitat') }}">Afegir activitat</a></p>
     {% if missatge %}
     <p class="missatge-confirmacio">{{ missatge }}</p>
