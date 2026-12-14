@@ -62,9 +62,9 @@ Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de 
 
 - [x] Tasca 2.3: Implementar a `src/db.py` la funció per desar l'objectiu, rebutjant valors negatius amb el missatge d'error corresponent. (RF: RF-12, RF-14, RF-15 | GS: GS-09 | dependència: 2.2)
 
-- [ ] Tasca 2.4: Afegir a `test/test_objectiu.py` el test de l'escenari GS-09. (RF: RF-15 | GS: GS-09 | dependència: 2.3)
+- [x] Tasca 2.4: Afegir a `test/test_objectiu.py` el test de l'escenari GS-09. (RF: RF-15 | GS: GS-09 | dependència: 2.3)
 
-- [ ] Tasca 2.5: Implementar les funcions que calculen els crèdits reconeguts, pendents i que falten. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.4)
+- [x] Tasca 2.5: Implementar les funcions que calculen els crèdits reconeguts, pendents i que falten. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.4)
 
 - [ ] Tasca 2.6: Afegir a `test/test_objectiu.py` els tests de càlcul dels escenaris GS-11, GS-12, GS-13 i GS-14. (RF: RF-16, RF-17, RF-18 | GS: GS-11, GS-12, GS-13, GS-14 | dependència: 2.5)
 

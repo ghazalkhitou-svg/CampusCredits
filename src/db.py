@@ -71,6 +71,36 @@ def desar_objectiu(credits_objectiu, ruta_bd=None):
         connexio.commit()
 
 
+def calcular_credits_reconeguts(ruta_bd=None):
+    """Retorna la suma de crèdits de les activitats reconegudes."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        fila = connexio.execute(
+            "SELECT COALESCE(SUM(credits), 0) AS total "
+            "FROM activitats WHERE estat = 'reconegut'"
+        ).fetchone()
+        return fila["total"]
+
+
+def calcular_credits_pendents(ruta_bd=None):
+    """Retorna la suma de crèdits de les activitats pendents."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        fila = connexio.execute(
+            "SELECT COALESCE(SUM(credits), 0) AS total "
+            "FROM activitats WHERE estat = 'pendent'"
+        ).fetchone()
+        return fila["total"]
+
+
+def calcular_credits_falten(ruta_bd=None):
+    """Retorna els crèdits que falten per assolir l'objectiu (mínim 0)."""
+    objectiu = obtenir_objectiu(ruta_bd)
+    reconeguts = calcular_credits_reconeguts(ruta_bd)
+    falten = objectiu - reconeguts
+    if falten < 0:
+        return 0
+    return falten
+
+
 def obtenir_activitat(id_activitat, ruta_bd=None):
     """Retorna l'activitat amb l'id indicat o None si no existeix."""
     with closing(obtenir_connexio(ruta_bd)) as connexio:
