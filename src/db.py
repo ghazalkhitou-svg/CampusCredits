@@ -18,6 +18,13 @@ CREATE TABLE IF NOT EXISTS activitats (
 )
 """
 
+ESQUEMA_OBJECTIU = """
+CREATE TABLE IF NOT EXISTS objectiu (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    creditsObjectiu INTEGER NOT NULL DEFAULT 0
+)
+"""
+
 
 def obtenir_connexio(ruta_bd=None):
     """Retorna una connexió SQLite, creant el directori si cal."""
@@ -29,10 +36,25 @@ def obtenir_connexio(ruta_bd=None):
 
 
 def inicialitzar_bd(ruta_bd=None):
-    """Crea la base de dades i la taula d'activitats si no existeixen."""
+    """Crea la base de dades i les taules necessàries si no existeixen."""
     with closing(obtenir_connexio(ruta_bd)) as connexio:
         connexio.execute(ESQUEMA_ACTIVITATS)
+        connexio.execute(ESQUEMA_OBJECTIU)
+        connexio.execute(
+            "INSERT OR IGNORE INTO objectiu (id, creditsObjectiu) VALUES (1, 0)"
+        )
         connexio.commit()
+
+
+def obtenir_objectiu(ruta_bd=None):
+    """Retorna l'objectiu de crèdits (0 si no n'hi ha registre)."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        fila = connexio.execute(
+            "SELECT creditsObjectiu FROM objectiu WHERE id = 1"
+        ).fetchone()
+        if fila is None:
+            return 0
+        return fila["creditsObjectiu"]
 
 
 def obtenir_activitat(id_activitat, ruta_bd=None):

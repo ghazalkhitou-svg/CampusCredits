@@ -56,7 +56,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 Objectiu: Afegir la visualització d'etadístiques dels crèdits i filtratge de les activitats.
 
 ### Tasques d'Execució:
-- [ ] Tasca 2.1: Crear a `src/db.py` la taula de l'objectiu a SQLite, amb valor per defecte 0 crèdits, i la funció per obtenir-lo. (RF: RF-12, RF-13 | GS: GS-15 | dependència: 1.14)
+- [x] Tasca 2.1: Crear a `src/db.py` la taula de l'objectiu a SQLite, amb valor per defecte 0 crèdits, i la funció per obtenir-lo. (RF: RF-12, RF-13 | GS: GS-15 | dependència: 1.14)
 
 - [ ] Tasca 2.2: Afegir a `test/test_objectiu.py` el test de l'escenari GS-15. (RF: RF-13 | GS: GS-15 | dependència: 2.1)
 
