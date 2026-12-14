@@ -49,6 +49,65 @@ classDiagram
     Objectiu ..> Activitat : calcula progrés amb
 ```
 
+
+### Diagrama de seqüència — Iteració 2
+
+Consulta del resum global de crèdits i filtratge d'activitats.
+(US-06, US-07; RF-19 a RF-28).
+
+```mermaid
+sequenceDiagram
+    actor E as Estudiant
+    participant N as Navegador
+    participant F as Flask (app.py)
+    participant D as Accés a dades (db.py)
+    participant BD as SQLite
+
+    E->>N: Accedir a CampusCredits
+    N->>F: GET /
+
+    F->>D: obtenir_resum_credits()
+    D->>BD: Consultar suma de crèdits per estat
+    BD-->>D: Totals per estat
+    D-->>F: Crèdits reconeguts i pendents
+
+    F->>D: Consultar totes les activitats
+    D->>BD: SELECT activitats
+    BD-->>D: Activitats registrades
+    D-->>F: Llistat d'activitats
+
+    F-->>N: HTTP 200 - Resum i llistat HTML
+    N-->>E: Mostrar pàgina principal
+
+    E->>N: Seleccionar categoria i/o estat
+    N->>F: GET /?categoria=...&estat=...
+
+    F->>D: obtenir_resum_credits()
+    D->>BD: Consultar totals globals sense filtres
+    BD-->>D: Totals per estat
+    D-->>F: Resum global
+
+    F->>D: Consultar activitats amb filtres
+    D->>BD: SELECT activitats amb WHERE
+    BD-->>D: Resultats de la consulta
+    D-->>F: Activitats filtrades
+
+    alt Hi ha activitats coincidents
+        F-->>N: HTTP 200 - Resum i llistat filtrat
+        N-->>E: Mostrar resultats
+    else No hi ha activitats coincidents
+        F-->>N: HTTP 200 - Resum i missatge informatiu
+        N-->>E: No s'han trobat activitats
+    end
+
+    E->>N: Prémer Netejar filtres
+    N->>F: GET /
+    Note over F,BD: Es repeteix la consulta inicial sense filtres
+    F-->>N: HTTP 200 - Resum i llistat complet
+    N-->>E: Mostrar totes les activitats
+```
+
+
 ## 4. Requisits
 
 ### Iteracio 1
