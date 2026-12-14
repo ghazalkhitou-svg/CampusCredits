@@ -63,7 +63,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 - [x] Tasca 2.2: Crear proves unitàries de la funció obtenir_resum_credits() utilitzant una base de dades temporal.
   (RF-19, RF-20, RF-22 | GS-14, GS-15, GS-16 | Dependència: 2.1)
 
-- [ ] Tasca 2.3: Integrar la funció obtenir_resum_credits() a la ruta principal de Flask i passar els totals globals a la plantilla HTML.
+- [x] Tasca 2.3: Integrar la funció obtenir_resum_credits() a la ruta principal de Flask i passar els totals globals a la plantilla HTML.
   (RF-21, RF-29 | Dependència: 2.2)
 
 - [ ] Tasca 2.4: Incorporar a templates/activitats.html els indicadors visuals de crèdits reconeguts i pendents.

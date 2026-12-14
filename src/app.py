@@ -34,11 +34,12 @@ def crear_app(ruta_bd=None):
             {**dict(activitat), "data_mostrar": data_a_mostrar(activitat["data"])}
             for activitat in db.obtenir_activitats(app.config["RUTA_BD"])
         ]
+        resum = db.obtenir_resum_credits(app.config["RUTA_BD"])
         missatge = (
             "Canvis desats correctament" if request.args.get("desat") else None
         )
         return render_template(
-            "activitats.html", activitats=activitats, missatge=missatge
+            "activitats.html", activitats=activitats, resum=resum, missatge=missatge
         )
 
     @app.route("/activitat/nova", methods=["GET", "POST"])
