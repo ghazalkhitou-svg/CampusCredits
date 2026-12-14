@@ -164,7 +164,15 @@ def crear_app(ruta_bd=None):
                     error="Cap camp pot estar buit",
                 )
 
-            credits = int(camps["credits"])
+            valor_credits = camps["credits"].strip()
+            if not valor_credits.lstrip("-").isdigit():
+                return render_template(
+                    "modificacio.html",
+                    activitat={"id": id_activitat, **camps},
+                    data_mostrar=camps["data"],
+                    error="Els crèdits han de ser un nombre enter",
+                )
+            credits = int(valor_credits)
             if credits <= 0:
                 return render_template(
                     "modificacio.html",
@@ -173,11 +181,21 @@ def crear_app(ruta_bd=None):
                     error="Els crèdits han de ser positius",
                 )
 
+            try:
+                data = datetime.strptime(camps["data"].strip(), "%d/%m/%Y")
+            except ValueError:
+                return render_template(
+                    "modificacio.html",
+                    activitat={"id": id_activitat, **camps},
+                    data_mostrar=camps["data"],
+                    error="La data ha de tenir el format dd/mm/aaaa",
+                )
+
             db.actualitzar_activitat(
                 id_activitat,
                 camps["nom"],
                 camps["categoria"],
-                data_a_bd(camps["data"]),
+                data.strftime("%Y-%m-%d"),
                 credits,
                 camps["estat"],
                 ruta_bd_actual,

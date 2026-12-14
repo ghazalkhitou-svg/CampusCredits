@@ -36,3 +36,40 @@ def test_inicialitzar_bd_es_idempotent(tmp_path):
         ).fetchall()
 
     assert len(taules) == 1
+
+
+
+def test_inicialitzar_bd_crea_taula_objectiu_amb_valor_per_defecte(tmp_path):
+    """Crea la taula objectiu amb valor per defecte 0."""
+    ruta_bd = tmp_path / "campuscredits.db"
+
+    db.inicialitzar_bd(ruta_bd)
+
+    with db.obtenir_connexio(ruta_bd) as connexio:
+        taules = connexio.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'objectiu'"
+        ).fetchall()
+        fila = connexio.execute(
+            "SELECT id, creditsObjectiu FROM objectiu WHERE id = 1"
+        ).fetchone()
+
+    assert len(taules) == 1
+    assert fila["id"] == 1
+    assert fila["creditsObjectiu"] == 0
+
+
+def test_inicialitzar_bd_objectiu_es_idempotent(tmp_path):
+    """Inicialitzar diverses vegades no duplica ni canvia l'objectiu per defecte."""
+    ruta_bd = tmp_path / "campuscredits.db"
+
+    db.inicialitzar_bd(ruta_bd)
+    db.inicialitzar_bd(ruta_bd)
+
+    with db.obtenir_connexio(ruta_bd) as connexio:
+        files = connexio.execute(
+            "SELECT id, creditsObjectiu FROM objectiu"
+        ).fetchall()
+
+    assert len(files) == 1
+    assert files[0]["id"] == 1
+    assert files[0]["creditsObjectiu"] == 0
