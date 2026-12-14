@@ -91,3 +91,27 @@ def test_gs14_calculs_sense_reconeguts(tmp_path):
     assert db.calcular_credits_reconeguts(ruta_bd) == 0
     assert db.calcular_credits_pendents(ruta_bd) == 4
     assert db.calcular_credits_falten(ruta_bd) == 10
+
+
+def test_gs10_percentatge_objectiu_zero(tmp_path):
+    """GS-10: amb objectiu 0 el percentatge és 100,0%."""
+    ruta_bd = _crear_bd_amb_activitats(tmp_path, ACTIVITATS_GS11_13)
+    db.desar_objectiu(0, ruta_bd)
+
+    assert db.calcular_percentatge_objectiu(ruta_bd) == 100.0
+
+
+def test_gs12_percentatge_igual_objectiu(tmp_path):
+    """GS-12: amb objectiu 7 i 7 reconeguts el percentatge és 100,0%."""
+    ruta_bd = _crear_bd_amb_activitats(tmp_path, ACTIVITATS_GS11_13)
+    db.desar_objectiu(7, ruta_bd)
+
+    assert db.calcular_percentatge_objectiu(ruta_bd) == 100.0
+
+
+def test_gs13_percentatge_superior_objectiu(tmp_path):
+    """GS-13: si els reconeguts superen l'objectiu el percentatge és 100,0%."""
+    ruta_bd = _crear_bd_amb_activitats(tmp_path, ACTIVITATS_GS11_13)
+    db.desar_objectiu(5, ruta_bd)
+
+    assert db.calcular_percentatge_objectiu(ruta_bd) == 100.0
