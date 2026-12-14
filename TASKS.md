@@ -88,7 +88,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 ### Validació
 
-- [ ] Tasca 2.10: Executar totes les proves automatitzades, verificar manualment les noves funcionalitats, comprovar que el CRUD continua funcionant i revisar la coherència amb el diagrama de seqüència.
+- [x] Tasca 2.10: Executar totes les proves automatitzades, verificar manualment les noves funcionalitats, comprovar que el CRUD continua funcionant i revisar la coherència amb el diagrama de seqüència.
   (RF-01 a RF-29 | GS-01 a GS-25 | Dependències: 2.5, 2.9)
 
 
