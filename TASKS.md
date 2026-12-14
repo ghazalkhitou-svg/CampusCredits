@@ -45,7 +45,7 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 - [x] Tasca 1.19: Crear `test/test_alta.py` amb els tests dels escenaris GS-08, GS-09, GS-10 i GS-13, utilitzant una base de dades temporal. (dependència: 1.18)
 
-- [ ] Tasca 1.20: Completar el llistat existent, incorporar el botó "Afegir activitat" i mostrar un missatge quan el registre sigui buit. (RF-12, RF-16, RF-17 | GS-11, GS-12 | dependència: 1.18)
+- [x] Tasca 1.20: Completar el llistat existent, incorporar el botó "Afegir activitat" i mostrar un missatge quan el registre sigui buit. (RF-12, RF-16, RF-17 | GS-11, GS-12 | dependència: 1.18)
 
 - [ ] Tasca 1.21: Crear `test/test_llistat.py` amb els tests dels escenaris GS-11 i GS-12. (RF-16, RF-17 | dependència: 1.20)
 

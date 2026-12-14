@@ -4,9 +4,11 @@
 
 {% block content %}
     <h2>Activitats</h2>
+    <p><a class="boto" href="{{ url_for('afegir_activitat') }}">Afegir activitat</a></p>
     {% if missatge %}
     <p class="missatge-confirmacio">{{ missatge }}</p>
     {% endif %}
+    {% if activitats %}
     <table>
         <thead>
             <tr>
@@ -34,4 +36,7 @@
             {% endfor %}
         </tbody>
     </table>
+    {% else %}
+    <p>No hi ha activitats registrades</p>
+    {% endif %}
 {% endblock %}
