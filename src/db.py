@@ -45,13 +45,34 @@ def obtenir_activitat(id_activitat, ruta_bd=None):
         ).fetchone()
 
 
-def obtenir_activitats(ruta_bd=None):
-    """Retorna totes les activitats ordenades per id."""
+def obtenir_activitats(ruta_bd=None, categoria=None, estat=None):
+    """Retorna activitats ordenades per id, amb filtres opcionals."""
+    consulta = (
+        "SELECT id, nom, categoria, data, credits, estat "
+        "FROM activitats"
+    )
+    condicions = []
+    parametres = []
+    if categoria:
+        condicions.append("categoria = ?")
+        parametres.append(categoria)
+    if estat:
+        condicions.append("estat = ?")
+        parametres.append(estat)
+    if condicions:
+        consulta += " WHERE " + " AND ".join(condicions)
+    consulta += " ORDER BY id"
     with closing(obtenir_connexio(ruta_bd)) as connexio:
-        return connexio.execute(
-            "SELECT id, nom, categoria, data, credits, estat "
-            "FROM activitats ORDER BY id"
+        return connexio.execute(consulta, parametres).fetchall()
+
+
+def obtenir_categories(ruta_bd=None):
+    """Retorna les categories existents ordenades alfabeticament."""
+    with closing(obtenir_connexio(ruta_bd)) as connexio:
+        files = connexio.execute(
+            "SELECT DISTINCT categoria FROM activitats ORDER BY categoria"
         ).fetchall()
+    return [fila["categoria"] for fila in files]
 
 
 def inserir_activitat(nom, categoria, data, credits, estat, ruta_bd=None):

@@ -30,16 +30,28 @@ def crear_app(ruta_bd=None):
     @app.route("/")
     def inici():
         """Mostra la llista d'activitats."""
+        ruta_bd_actual = app.config["RUTA_BD"]
+        categoria = request.args.get("categoria", "").strip() or None
+        estat = request.args.get("estat", "").strip() or None
         activitats = [
             {**dict(activitat), "data_mostrar": data_a_mostrar(activitat["data"])}
-            for activitat in db.obtenir_activitats(app.config["RUTA_BD"])
+            for activitat in db.obtenir_activitats(
+                ruta_bd_actual, categoria=categoria, estat=estat
+            )
         ]
-        resum = db.obtenir_resum_credits(app.config["RUTA_BD"])
+        resum = db.obtenir_resum_credits(ruta_bd_actual)
+        categories = db.obtenir_categories(ruta_bd_actual)
         missatge = (
             "Canvis desats correctament" if request.args.get("desat") else None
         )
         return render_template(
-            "activitats.html", activitats=activitats, resum=resum, missatge=missatge
+            "activitats.html",
+            activitats=activitats,
+            resum=resum,
+            missatge=missatge,
+            categories=categories,
+            categoria_seleccionada=categoria or "",
+            estat_seleccionat=estat or "",
         )
 
     @app.route("/activitat/nova", methods=["GET", "POST"])

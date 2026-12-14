@@ -12,6 +12,23 @@
     {% if missatge %}
     <p class="missatge-confirmacio">{{ missatge }}</p>
     {% endif %}
+    <form method="get" action="{{ url_for('inici') }}" class="filtres">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+            <option value="">Totes</option>
+            {% for categoria in categories %}
+            <option value="{{ categoria }}"{% if categoria == categoria_seleccionada %} selected{% endif %}>{{ categoria }}</option>
+            {% endfor %}
+        </select>
+        <label for="estat">Estat</label>
+        <select id="estat" name="estat">
+            <option value="">Tots</option>
+            <option value="pendent"{% if estat_seleccionat == 'pendent' %} selected{% endif %}>pendent</option>
+            <option value="reconegut"{% if estat_seleccionat == 'reconegut' %} selected{% endif %}>reconegut</option>
+        </select>
+        <button type="submit" class="boto">Filtrar</button>
+        <a class="boto" href="{{ url_for('inici') }}">Netejar filtres</a>
+    </form>
     {% if activitats %}
     <table>
         <thead>
@@ -40,6 +57,8 @@
             {% endfor %}
         </tbody>
     </table>
+    {% elif categoria_seleccionada or estat_seleccionat %}
+    <p>No s'han trobat activitats amb aquests filtres</p>
     {% else %}
     <p>No hi ha activitats registrades</p>
     {% endif %}

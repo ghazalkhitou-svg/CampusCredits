@@ -74,16 +74,16 @@ Objectiu: Tenir una versió web funcional per modificar i eliminar activitats, a
 
 ### Filtratge d'activitats
 
-- [ ] Tasca 2.6: Ampliar les consultes de src/db.py per permetre el filtratge d'activitats per categoria, estat o ambdós criteris mitjançant consultes SQL parametritzades.
+- [x] Tasca 2.6: Ampliar les consultes de src/db.py per permetre el filtratge d'activitats per categoria, estat o ambdós criteris mitjançant consultes SQL parametritzades.
   (RF-23, RF-24, RF-25 | Dependència: 2.5)
 
-- [ ] Tasca 2.7: Adaptar la ruta principal de Flask per rebre els filtres mitjançant paràmetres GET, mantenint el resum global de crèdits independent dels filtres.
+- [x] Tasca 2.7: Adaptar la ruta principal de Flask per rebre els filtres mitjançant paràmetres GET, mantenint el resum global de crèdits independent dels filtres.
   (RF-23, RF-24, RF-25, RF-28 | Dependència: 2.6)
 
-- [ ] Tasca 2.8: Incorporar els selectors de categoria i estat, el botó "Netejar filtres" i el missatge informatiu quan no hi hagi resultats a la plantilla del llistat.
+- [x] Tasca 2.8: Incorporar els selectors de categoria i estat, el botó "Netejar filtres" i el missatge informatiu quan no hi hagi resultats a la plantilla del llistat.
   (RF-23, RF-24, RF-25, RF-26, RF-27 | Dependència: 2.7)
 
-- [ ] Tasca 2.9: Crear test/test_filtres.py amb proves dels filtres individuals, combinats, restabliment, absència de resultats i independència del resum global.
+- [x] Tasca 2.9: Crear test/test_filtres.py amb proves dels filtres individuals, combinats, restabliment, absència de resultats i independència del resum global.
   (RF-23 a RF-28 | GS-18 a GS-23 | Dependència: 2.8)
 
 ### Validació
