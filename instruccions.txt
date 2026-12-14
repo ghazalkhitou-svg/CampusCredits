@@ -1,0 +1,40 @@
+CAMPUSCREDITS — INSTRUCCIONS D'EXECUCIÓ
+Pràctica 6 — Requisits del Software
+
+1. Requisits previs
+
+- Python 3.11
+- Visual Studio Code
+- Docker i l'extensió Dev Containers de VSCode (si s'utilitza l'entorn de desenvolupament proporcionat).
+
+2. Preparació de l'entorn
+
+Descomprimir el projecte i obrir la carpeta CampusCredits amb Visual Studio Code.
+
+Si s'utilitza Docker, seleccionar l'opció "Reopen in Container". Les dependències s'instal·laran automàticament.
+
+En cas d'utilitzar un entorn Python local, executar des de l'arrel del projecte:
+
+python3 -m pip install -r requirements.txt
+
+3. Execució de l'aplicació
+
+Des de l'arrel del projecte, executar:
+
+python3 src/app.py
+
+Obrir el navegador i accedir a:
+
+http://localhost:5000
+
+La base de dades SQLite i les taules necessàries es creen automàticament si no existeixen.
+
+4. Execució de les proves automatitzades
+
+Des de l'arrel del projecte, executar:
+
+python3 -m pytest test -v
+
+5. Aturar l'aplicació
+
+Prémer Ctrl+C a la terminal on s'està executant el servidor Flask.
